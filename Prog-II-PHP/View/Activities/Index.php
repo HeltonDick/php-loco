@@ -22,10 +22,10 @@
             <td><?= $activity->getId(); ?></td>
             <td><?= $activity->getName(); ?></td>
             <td><?= $activity->getDescription(); ?></td>
-            <td class="d-flex gap-2">
+            <td>
                 <a href="/Prog-II-PHP/index.php?route=activities/edit&id=<?= $activity->getId(); ?>" class="btn btn-sm btn-warning">Editar</a>
             </td>
-            <td class="d-flex gap-2">
+            <td>
                 <button class="btn btn-sm btn-danger" onclick="confirmDelete(<?= $activity->getId(); ?>)">Excluir</button>
             </td>
         </tr>

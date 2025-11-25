@@ -7,13 +7,13 @@
 
         <form action="/Prog-II-PHP/index.php?route=addresses/store" method="POST">
             <div class="mb-3">
-                <label class="form-label">Nome</label>
+                <label class="form-label">Rua</label>
                 <input type="text" name="street" class="form-control" required>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Bairro</label>
-                <textarea name="neighborhood" class="form-control" rows="4" required></textarea>
+                <input name="neighborhood" class="form-control" rows="4" required></input>
             </div>
 
             <div class="mb-3">

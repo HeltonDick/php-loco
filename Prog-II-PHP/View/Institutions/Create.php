@@ -17,13 +17,8 @@
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Descrição</label>
-                <textarea name="description" class="form-control" rows="4" required></textarea>
-            </div>
-
-            <div class="mb-3">
                 <label class="form-label">Endereço</label>
-                <textarea name="address" class="form-control" rows="2" required></textarea>
+                <input name="addressId" class="form-control" rows="4" required>
             </div>
 
             <button type="submit" class="btn btn-success">Salvar</button>

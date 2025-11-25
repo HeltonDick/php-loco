@@ -9,12 +9,12 @@ class InstitutionRepository implements IInstitutionRepository
     }
 
     public function create(Institution $institution): void {
-        $sql = "INSERT INTO institutions (name, description, address) VALUES (:name, :description, :address)";
+        $sql = "INSERT INTO institutions (name, description, address_id) VALUES (:name, :description, :address_id)";
         $stmt = $this->connection->prepare($sql);
 
         $stmt->bindValue(":name", $institution->getName());
         $stmt->bindValue(":description", $institution->getDescription());
-        $stmt->bindValue(":address", $institution->getAddress());
+        $stmt->bindValue(":address_id", $institution->getAddressId());
 
         if (!$stmt->execute()) {
             throw new RuntimeException("Erro ao criar instituição.");
@@ -22,12 +22,12 @@ class InstitutionRepository implements IInstitutionRepository
     }
 
     public function update(Institution $institution): void {
-        $sql = "UPDATE institutions SET name = :name, description = :description, address = :address WHERE id = :id";
+        $sql = "UPDATE institutions SET name = :name, description = :description, address_id = :address_id WHERE id = :id";
         $stmt = $this->connection->prepare($sql);
 
         $stmt->bindValue(":name", $institution->getName());
         $stmt->bindValue(":description", $institution->getDescription());
-        $stmt->bindValue(":address", $institution->getAddress());
+        $stmt->bindValue(":address_id", $institution->getAddressId(), PDO::PARAM_INT);
         $stmt->bindValue(":id", $institution->getId(), PDO::PARAM_INT);
 
         if (!$stmt->execute()) {
@@ -62,7 +62,7 @@ class InstitutionRepository implements IInstitutionRepository
             (int)$row["id"],
             $row["name"],
             $row["description"],
-            $row["address"] 
+            $row["address_id"] 
         );
     }
 
@@ -76,11 +76,34 @@ class InstitutionRepository implements IInstitutionRepository
                 (int)$row["id"],
                 $row["name"],
                 $row["description"],
-                $row["address"]
+                $row["address_id"]
             );
         }
 
         return $list;
+    }
+
+    public function getAllWithAddress(): array {
+        $sql = "SELECT 
+                    i.id AS institution_id,
+                    i.name AS institution_name,
+                    i.description AS institution_description,
+                    a.street,
+                    a.neighborhood,
+                    a.number
+                FROM institutions i
+                LEFT JOIN addresses a 
+                    ON i.address_id = a.id
+                ORDER BY i.id DESC";
+
+        $stmt = $this->connection->query($sql);
+        $result = [];
+
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $result[] = $row;
+        }
+
+        return $result;
     }
 }
 ?>

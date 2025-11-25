@@ -20,14 +20,14 @@ class InstitutionController
     public function store(): void {
         $name = trim($_POST['name'] ?? '');
         $description = trim($_POST['description'] ?? '');
-        $address = trim($_POST['address'] ?? '');
+        $addressId = trim($_POST['addressId'] ?? '');
         
-        if ($name === '' || $description === '' || $address === '') {
+        if ($name === '' || $description === '' || $addressId === '') {
             header('Location: /Prog-II-PHP/index.php?route=institutions/create');
             exit;
         }
 
-        $institution = new Institution(null, $name, $description, $address);
+        $institution = new Institution(null, $name, $description, (int)$addressId);
         $this->institutionRepository->create($institution);
 
         header('Location: /Prog-II-PHP/index.php?route=institutions');
@@ -54,14 +54,14 @@ class InstitutionController
         $id = (int)($_POST['id'] ?? 0);
         $name = trim($_POST['name'] ?? '');
         $description = trim($_POST['description'] ?? '');
-        $address = trim($_POST['address'] ?? '');
+        $addressId = trim($_POST['addressId'] ?? '');
 
-        if ($id <= 0 || $name === '' || $description === ' ' || $address === '') {
+        if ($id <= 0 || $name === '' || $description === ' ' || $addressId === '') {
             header('Location: /Prog-II-PHP/index.php?route=institutions');
             exit;
         }
 
-        $institution = new Institution($id, $name, $description, $address);
+        $institution = new Institution($id, $name, $description, (int)$addressId);
         $this->institutionRepository->update($institution);
 
         header('Location: /Prog-II-PHP/index.php?route=institutions');
@@ -78,6 +78,11 @@ class InstitutionController
 
         header('Location: /Prog-II-PHP/index.php?route=institutions');
         exit;
+    }
+
+    public function relation(): void {
+        $institutions = $this->institutionRepository->getAllWithAddress();
+    require __DIR__ . "/../View/Institutions/Relation.php";
     }
 }
 ?>

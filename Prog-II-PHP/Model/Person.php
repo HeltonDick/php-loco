@@ -18,7 +18,4 @@ class Person {
     public function getPhone(): ?string { return $this->Phone; }
     public function getAddressId(): ?int { return $this->AddressId; }
 }
-
-
-
 ?>

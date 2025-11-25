@@ -26,8 +26,9 @@ class PersonRepository implements IPersonRepository
         $stmt = $this->connection->prepare($sql);
 
         $stmt->bindValue(":name", $person->getName());
-        $stmt->bindValue(":description", $activity->getDescription());
-        $stmt->bindValue(":id", $activity->getId(), PDO::PARAM_INT);
+        $stmt->bindValue(":phone", $person->getPhone());
+        $stmt->bindValue(":address_id", $person->getAddressId(), PDO::PARAM_INT);
+        $stmt->bindValue(":id", $person->getId(), PDO::PARAM_INT);
 
         if (!$stmt->execute()) {
             throw new RuntimeException("Erro ao atualizar atividade.");
@@ -79,6 +80,30 @@ class PersonRepository implements IPersonRepository
         }
 
         return $list;
+    }
+
+
+    // NOVO
+    public function getAllWithAddress(): array {
+    $sql = "SELECT 
+                p.id AS person_id,
+                p.name AS person_name,
+                p.phone AS person_phone,
+                a.street,
+                a.neighborhood,
+                a.number
+            FROM persons p
+            LEFT JOIN addresses a ON p.address_id = a.id
+            ORDER BY p.id DESC";
+
+    $stmt = $this->connection->query($sql);
+    $result = [];
+
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $result[] = $row;
+    }
+
+    return $result;
     }
 }
 ?>

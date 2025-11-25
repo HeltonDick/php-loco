@@ -1,5 +1,6 @@
 <?php
-class AddressController {
+class AddressController 
+{
     private AddressRepository $addressRepository;
 
     public function __construct(AddressRepository $addressRepository) 

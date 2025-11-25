@@ -12,8 +12,9 @@ class AddressRepository implements IAddressRepository
         $sql = "INSERT INTO addresses (street, neighborhood, number) VALUES (:street, :neighborhood, :number)";
         $stmt = $this->connection->prepare($sql);
 
-        $stmt->bindValue(":name", $activity->getName());
-        $stmt->bindValue(":description", $activity->getDescription());
+        $stmt->bindValue(":street", $address->getStreet());
+        $stmt->bindValue(":neighborhood", $address->getNeighborhood());
+        $stmt->bindValue(":number", $address->getNumber());
 
         if (!$stmt->execute()) {
             throw new RuntimeException("Erro ao criar endereço.");

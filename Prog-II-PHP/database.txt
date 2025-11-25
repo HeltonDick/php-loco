@@ -1,0 +1,30 @@
+create database PROGII;
+
+CREATE TABLE activities (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    description TEXT NOT NULL
+);
+
+CREATE TABLE addresses (
+	id INT auto_increment PRIMARY KEY,
+    street VARCHAR(120) NOT NULL,
+    neighborhood VARCHAR(120) NOT NULL,
+    number INT NOT NULL
+);
+
+CREATE TABLE institutions (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    description TEXT NOT NULL,
+    address_id INT DEFAULT NULL,
+    FOREIGN KEY (address_id) REFERENCES addresses(id)
+);
+
+CREATE TABLE persons (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    phone VARCHAR(30) DEFAULT NULL,
+    address_id INT DEFAULT NULL,
+    FOREIGN KEY (address_id) REFERENCES addresses(id)
+);

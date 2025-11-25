@@ -24,11 +24,11 @@
             <td><?= $person->getName(); ?></td>
             <td><?= $person->getPhone(); ?></td>
             <td><?= $person->getAddressId(); ?></td>
-            <td class="d-flex gap-2">
+            <td>
                 <a href="/Prog-II-PHP/index.php?route=persons/edit&id=<?= $person->getId(); ?>" class="btn btn-sm btn-warning">Editar</a>
             </td
             </td>
-            <td class="d-flex gap-2">
+            <td>
                 <button class="btn btn-sm btn-danger" onclick="confirmDelete(<?= $person->getId(); ?>)">Excluir</button>
             </td>
         </tr>

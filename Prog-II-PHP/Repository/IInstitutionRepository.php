@@ -5,6 +5,8 @@ interface IInstitutionRepository {
     public function delete(int $id): void;
     public function getId(int $id);
     public function getAll(): array;
+
+    public function getAllWithAddress(): array;
 }
 
 // End of IInstitutionRepository.php

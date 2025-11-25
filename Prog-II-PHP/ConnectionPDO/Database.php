@@ -3,9 +3,9 @@
 class Database {
     public static function getConnection(): PDO {
         $host = '127.0.0.1';
-        $db   = 'volunteer';
+        $db   = 'PROGII';
         $user = 'root';
-        $pass = '';
+        $pass = 'admin123';
         $charset = 'utf8mb4';
 
         $dsn = "mysql:host=$host;dbname=$db;charset=$charset";

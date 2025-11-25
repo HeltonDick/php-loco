@@ -79,5 +79,10 @@ class PersonController
         header('Location: /Prog-II-PHP/index.php?route=persons');
         exit;
     }
+
+    public function relation(): void {
+        $persons = $this->personRepository->getAllWithAddress();
+    require __DIR__ . "/../View/Persons/Relation.php";
+    }
 }
 ?>

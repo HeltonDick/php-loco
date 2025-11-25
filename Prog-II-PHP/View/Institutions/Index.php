@@ -23,11 +23,11 @@
             <td><?= $institution->getId(); ?></td>
             <td><?= $institution->getName(); ?></td>
             <td><?= $institution->getDescription(); ?></td>
-            <td><?= $institution->getAddress(); ?></td>
-            <td class="d-flex gap-2">
+            <td><?= $institution->getAddressId(); ?></td>
+            <td>
                 <a href="/Prog-II-PHP/index.php?route=institutions/edit&id=<?= $institution->getId(); ?>" class="btn btn-sm btn-warning">Editar</a>
             </td>
-            <td class="d-flex gap-2">
+            <td>
                 <button class="btn btn-sm btn-danger" onclick="confirmDelete(<?= $institution->getId(); ?>)">Excluir</button>
             </td>
         </tr>
