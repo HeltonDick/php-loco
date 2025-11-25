@@ -12,7 +12,8 @@
             <th>ID</th>
             <th>Nome</th>
             <th>Descrição</th>
-            <th style="width: 20%;">Ações</th>
+            <th>Editar</th>
+            <th>Excluir</th>
         </tr>
     </thead>
     <tbody>
@@ -23,6 +24,8 @@
             <td><?= $activity->getDescription(); ?></td>
             <td class="d-flex gap-2">
                 <a href="/Prog-II-PHP/index.php?route=activities/edit&id=<?= $activity->getId(); ?>" class="btn btn-sm btn-warning">Editar</a>
+            </td>
+            <td class="d-flex gap-2">
                 <button class="btn btn-sm btn-danger" onclick="confirmDelete(<?= $activity->getId(); ?>)">Excluir</button>
             </td>
         </tr>

@@ -1,5 +1,4 @@
 <?php
-
 interface IActivityRepository {
     public function create(Activity $activity): void;
     public function update(Activity $activity): void;
@@ -7,5 +6,7 @@ interface IActivityRepository {
     public function getId(int $id);
     public function getAll(): array;
 }
+
+// End of IActivityRepository.php
 
 ?>

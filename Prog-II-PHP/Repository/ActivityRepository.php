@@ -1,5 +1,4 @@
 <?php
-
 class ActivityRepository implements IActivityRepository
 {
     private PDO $connection;
@@ -9,8 +8,7 @@ class ActivityRepository implements IActivityRepository
         $this->connection = $connection;
     }
 
-    public function create(Activity $activity): void
-    {
+    public function create(Activity $activity): void {
         $sql = "INSERT INTO activities (name, description) VALUES (:name, :description)";
         $stmt = $this->connection->prepare($sql);
 
@@ -22,8 +20,7 @@ class ActivityRepository implements IActivityRepository
         }
     }
 
-    public function update(Activity $activity): void
-    {
+    public function update(Activity $activity): void {
         $sql = "UPDATE activities SET name = :name, description = :description WHERE id = :id";
         $stmt = $this->connection->prepare($sql);
 
@@ -36,8 +33,7 @@ class ActivityRepository implements IActivityRepository
         }
     }
 
-    public function delete(int $id): void
-    {
+    public function delete(int $id): void {
         $sql = "DELETE FROM activities WHERE id = :id";
         $stmt = $this->connection->prepare($sql);
 
@@ -48,8 +44,7 @@ class ActivityRepository implements IActivityRepository
         }
     }
 
-    public function getId(int $id): ?Activity
-    {
+    public function getId(int $id): ?Activity {
         $sql = "SELECT * FROM activities WHERE id = :id";
         $stmt = $this->connection->prepare($sql);
 
@@ -68,8 +63,7 @@ class ActivityRepository implements IActivityRepository
         );
     }
 
-    public function getAll(): array
-    {
+    public function getAll(): array {
         $list = [];
 
         $stmt = $this->connection->query("SELECT * FROM activities ORDER BY id DESC");
@@ -85,5 +79,4 @@ class ActivityRepository implements IActivityRepository
         return $list;
     }
 }
-
 ?>
