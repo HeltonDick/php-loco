@@ -28,5 +28,3 @@
         </form>
     </div>
 </div>
-
-<?php require __DIR__ . "/../Inx/footer.php"; ?>

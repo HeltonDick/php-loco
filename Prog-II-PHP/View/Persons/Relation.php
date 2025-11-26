@@ -30,5 +30,3 @@
         <?php endforeach; ?>
     </tbody>
 </table>
-
-<?php require __DIR__ . "/../Inx/footer.php"; ?>

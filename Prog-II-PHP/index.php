@@ -3,6 +3,10 @@
 require_once __DIR__ . "/ConnectionPDO/Database.php";
 
 //
+// --------- Home --------------
+require_once __DIR__ . "/Controller/HomeController.php";
+
+//
 // --------- ACTIVITY ----------
 require_once __DIR__ . "/Repository/IActivityRepository.php";
 require_once __DIR__ . "/Repository/ActivityRepository.php";
@@ -36,6 +40,8 @@ require_once __DIR__ . "/Controller/InstitutionController.php";
 
 $pdo = Database::getConnection();
 
+// Home
+$homeController = new HomeController();
 
 // Activity
 $activityRepository = new ActivityRepository($pdo);
@@ -58,9 +64,14 @@ $institutionController = new InstitutionController($institutionRepository);
 //                        ROTAS
 // -----------------------------------------------------
 
-$route = $_GET['route'] ?? "activities";
+$route = $_GET['route'] ?? "home";
 
 switch ($route) {
+
+    // ------------------ HOME ------------------
+    case "home":
+        $homeController->index();
+        break;
 
     // ------------------ ACTIVITY ------------------
     case "activities":

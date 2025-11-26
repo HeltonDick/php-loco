@@ -42,5 +42,3 @@ function confirmDelete(id) {
     }
 }
 </script>
-
-<?php require __DIR__ . "/../Inx/footer.php"; ?>
